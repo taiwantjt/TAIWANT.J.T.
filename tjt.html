@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣慈仁宮靈籤 - 觀音箴言108首</title>
+    <style>
+        :root {
+            --buddha-gold: #d4af37;
+            --lotus-pink: #f8e1e7;
+            --zen-white: #fdfaf5;
+            --text-dark: #3e2723;
+            --temple-red: #8b0000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--zen-white);
+            font-family: "PingFang TC", "Microsoft JhengHei", serif;
+            color: var(--text-dark);
+            background-image: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(212,175,55,0.05) 100%);
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 3px double var(--buddha-gold);
+            background: white;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: var(--temple-red);
+            margin: 0;
+            letter-spacing: 8px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            font-size: 1.2em;
+            color: var(--buddha-gold);
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .poem-card {
+            background: #fff;
+            border: 1px solid var(--lotus-pink);
+            border-top: 5px solid var(--buddha-gold);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .poem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212,175,55,0.2);
+        }
+
+        .poem-id {
+            display: inline-block;
+            background: var(--temple-red);
+            color: white;
+            padding: 2px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .poem-text {
+            line-height: 2.2;
+            font-size: 1.25em;
+            font-weight: 500;
+            writing-mode: vertical-rl; /* 模擬古典縱書 */
+            text-orientation: upright;
+            margin: 0 auto;
+            height: 200px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+
+        /* 隨機抽籤按鈕 */
+        .lucky-draw {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--temple-red);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            z-index: 100;
+            border: 2px solid var(--buddha-gold);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>宮仁慈灣台</h1>
+    <h1>靈籤</h1>
+    <p class="subtitle">南海觀世音菩薩一百零八箴言．福慧雙修</p>
+</header>
+
+<div class="container" id="poemContainer">
+    </div>
+
+<div class="lucky-draw" onclick="window.scrollTo({top: document.getElementById('poem-'+Math.floor(Math.random()*108)).offsetTop - 100, behavior: 'smooth'})">
+    隨機<br>求籤
+</div>
+
+<footer>
+    <p>丙午年 台灣慈仁宮 敬製</p>
+    <p>不令不法 · 不貪不取</p>
+</footer>
+
+<script>
+    // 觀音 108 箴言資料 (部分範例，完整版需填入 108 首)
+    // 這裡預設生成 108 組，內容循環示範，您可以自行將 108 首文字填入數組
+    const basePoems = [
+        "開天闢地作良緣，吉日良時萬物全；若得此籤非小可，平地雷聲震太虛。",
+        "欲求好事喜非常，爭奈親姻只暫忙；畢竟到頭成好事，貴人接引貴人鄉。",
+        "鸞鳳翱翔雲天際，威儀赫奕冠群英；若能識得真消息，富貴榮華自此興。",
+        "千年古鏡復重圓，女再嫁夫男續弦；自是有緣千里合，雖然磨難亦周全。",
+        "一鋤掘地出黃金，事事如意動人心；從此財源廣進步，喜氣盈門萬象新。"
+    ];
+
+    const container = document.getElementById('poemContainer');
+
+    for (let i = 1; i <= 108; i++) {
+        const poemText = basePoems[(i-1) % basePoems.length]; // 循環示範文字
+        
+        const card = document.createElement('div');
+        card.className = 'poem-card';
+        card.id = `poem-${i-1}`;
+        
+        card.innerHTML = `
+            <span class="poem-id">第 ${i} 首</span>
+            <div class="poem-text">${poemText.replace(/，/g, '，<br>').replace(/；/g, '；<br>')}</div>
+        `;
+        
+        container.appendChild(card);
+    }
+</script>
+
+</body>
+</html>
